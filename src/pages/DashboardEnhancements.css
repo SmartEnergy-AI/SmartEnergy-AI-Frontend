@@ -1,0 +1,75 @@
+.energy-dashboard .dashboard-monthly-note {
+  padding: 14px 18px; margin: 0 0 24px; border-radius: 10px;
+  background: #e8f2ed; color: #285747; font-size: 13px; line-height: 1.7;
+}
+.energy-dashboard .dashboard-monthly-note a { color: #176344; font-weight: 600; }
+.energy-dashboard .dashboard-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 20px 0; }
+.energy-dashboard .dashboard-comparison > div { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid #cce9d9; border-radius: 12px; background: #f0fdf4; }
+.energy-dashboard .dashboard-comparison span { color: #64748b; font-size: 13px; }
+.energy-dashboard .dashboard-comparison strong { color: #123c30; font-size: 22px; }
+.energy-dashboard .dashboard-change { font-weight: 600; overflow-wrap: anywhere; }
+.energy-dashboard .dashboard-actions a { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.energy-dashboard .dashboard-actions a svg { flex-shrink: 0; }
+.energy-dashboard .dashboard-panel, .energy-dashboard .dashboard-card { min-width: 0; }
+@media(max-width: 600px) { .energy-dashboard .dashboard-comparison { grid-template-columns: 1fr; } }
+
+/* User-friendly prediction information */
+
+.energy-dashboard .dashboard-prediction-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 22px;
+  margin-bottom: 24px;
+  background: #edf9f2;
+  border: 1px solid #c5e8d3;
+  border-radius: 14px;
+  color: #145c40;
+}
+
+.energy-dashboard .dashboard-prediction-information > svg,
+.energy-dashboard .dashboard-reliability > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.energy-dashboard .dashboard-prediction-information h3,
+.energy-dashboard .dashboard-reliability h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.energy-dashboard .dashboard-prediction-information strong,
+.energy-dashboard .dashboard-reliability strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.energy-dashboard .dashboard-prediction-information p,
+.energy-dashboard .dashboard-reliability p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.energy-dashboard .dashboard-prediction-information > div,
+.energy-dashboard .dashboard-reliability > div {
+  min-width: 0;
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .energy-dashboard .dashboard-prediction-information,
+  .energy-dashboard .dashboard-reliability {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .energy-dashboard .dashboard-prediction-information h3,
+  .energy-dashboard .dashboard-reliability h3 {
+    font-size: 16px;
+  }
+}

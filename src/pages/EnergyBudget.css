@@ -1,0 +1,37 @@
+/* Scoped premium budget design; existing App.css can remain unchanged. */
+.budget-page.premium-budget { width:100%; max-width:none; min-width:0; color:#123d32; }
+.premium-budget .page-header { margin-bottom:18px; }
+.premium-budget .budget-hero { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:28px; border-radius:18px; background:linear-gradient(115deg,#103b30,#14634d); color:white; margin-bottom:18px; overflow:hidden; }
+.premium-budget .budget-hero small { color:#a7f3d0; font-size:12px; font-weight:600; letter-spacing:.07em; }
+.premium-budget .budget-hero h2 { font-size:clamp(20px,2.2vw,30px); margin:12px 0; color:white; }
+.premium-budget .budget-hero p { color:#d1fae5; margin:8px 0; line-height:1.5; }
+.premium-budget .budget-hero-art { flex-shrink:0; width:126px; height:126px; border-radius:50%; background:#ffffff12; color:#a7f3d0; display:grid; place-items:center; position:relative; }
+.premium-budget .budget-hero-art span { position:absolute; top:8px; right:8px; background:#fef3c7; color:#926318; border:3px solid #f5d58b; border-radius:50%; width:42px; height:42px; display:grid; place-items:center; font-weight:700; }
+.main-content .premium-budget .content-card { min-height:0; padding:24px; border:1px solid #e0e7e3; border-radius:16px; box-shadow:0 4px 16px #123d3208; margin-bottom:18px; }
+.premium-budget .budget-form-heading { display:flex; gap:14px; align-items:center; }
+.premium-budget .budget-form-heading > svg { background:#dcfce7; color:#217e59; padding:10px; width:44px; height:44px; box-sizing:border-box; border-radius:11px; flex-shrink:0; }
+.premium-budget .budget-form-heading h2 { margin:0 0 5px; color:#123d32; }
+.premium-budget .budget-form-heading p { font-size:13px; margin:0; }
+.budget-page.premium-budget .form-input { background:#f4f8f6; border-color:#dce5e0; border-radius:10px; min-height:48px; }
+.budget-page.premium-budget .primary-button { background:linear-gradient(100deg,#176044,#218c67); margin-top:12px; min-height:48px; }
+.budget-page.premium-budget .budget-import-button { background:#e8f5ee; border-color:#cde7d9; }
+.premium-budget .budget-section-title { font-size:21px; margin:24px 0 12px; }
+.budget-page.premium-budget .stats-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:0 0 18px; }
+.budget-page.premium-budget .stat-card { padding:20px; min-width:0; border-radius:14px; box-shadow:0 3px 12px #123d3208; }
+.budget-page.premium-budget .stat-icon { width:40px; height:40px; margin-bottom:12px; }
+.premium-budget .stat-card:nth-child(2) .stat-icon { background:#fff1d6; color:#a66a15; }
+.premium-budget .stat-card:nth-child(3) .stat-icon { background:#ccfbf1; color:#0f766e; }
+.premium-budget .stat-card:nth-child(4) .stat-icon { background:#dbeafe; color:#2563eb; }
+.budget-page.premium-budget .budget-progress { height:12px; margin-bottom:18px; }
+.budget-page.premium-budget .budget-fill.exceeded { background:#c47c23; }
+.budget-page.premium-budget .budget-fill.current { background:#94a3b8; }
+.budget-page.premium-budget .budget-warning { background:#fffbeb; border-color:#fde68a; color:#92400e; }
+.budget-page.premium-budget .budget-warning p { color:#92400e; }
+.premium-budget .budget-warning svg,.premium-budget .budget-success svg { flex-shrink:0; }
+.premium-budget .budget-target-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.premium-budget .budget-target-grid > div { padding:16px; background:#eaf7ef; border:1px solid #d3eadd; border-radius:12px; min-width:0; }
+.premium-budget .budget-target-grid p { font-size:13px; margin:0 0 8px; }
+.premium-budget .budget-target-grid strong { color:#176344; font-size:22px; overflow-wrap:anywhere; }
+.premium-budget button:focus-visible { outline:3px solid #86efac; outline-offset:3px; }
+@media(max-width:700px) { .premium-budget .budget-hero { padding:20px; gap:12px; } .premium-budget .budget-hero-art { width:76px; height:76px; } .premium-budget .budget-hero-art svg { width:48px; } .premium-budget .budget-hero-art span { width:30px; height:30px; font-size:12px; top:0; right:0; } .main-content .premium-budget .content-card { padding:16px; } .budget-page.premium-budget .stat-card { padding:14px; } .budget-page.premium-budget .stat-card h2 { font-size:20px; } }
+@media(max-width:420px) { .budget-page.premium-budget .stats-grid,.premium-budget .budget-target-grid { grid-template-columns:1fr; } .premium-budget .budget-hero-art { display:none; } }

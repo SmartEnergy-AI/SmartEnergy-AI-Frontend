@@ -1,0 +1,506 @@
+/* =========================================
+   SMARTENERGY AI - MODERN UI DESIGN
+========================================= */
+
+:root {
+  --se-dark: #0b3028;
+  --se-deep: #125544;
+  --se-primary: #16845b;
+  --se-mint: #ddf8e9;
+  --se-background: #f3f7f5;
+  --se-white: #ffffff;
+  --se-text: #183b32;
+  --se-muted: #64748b;
+  --se-border: #e1eae5;
+  --se-shadow: 0 4px 18px rgba(11, 48, 40, 0.05);
+}
+
+
+/* =========================================
+   GENERAL DESIGN
+========================================= */
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--se-background);
+  color: var(--se-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-layout {
+  background: var(--se-background);
+}
+
+.app-layout .main-content {
+  background: linear-gradient(
+    145deg,
+    #f0f7f3 0%,
+    #f8faf9 65%,
+    #f3f7f5 100%
+  );
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.app-layout .sidebar {
+  background: linear-gradient(
+    165deg,
+    #0b3028 0%,
+    #104638 60%,
+    #0b3028 100%
+  );
+
+  border-right: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 4px 0 20px rgba(11,48,40,0.06);
+}
+
+.sidebar .brand h2 {
+  color: #86efac;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.sidebar .brand p {
+  color: #b8d8ca;
+}
+
+.sidebar .brand > svg {
+  color: #86efac;
+  filter: drop-shadow(0 0 8px rgba(134,239,172,0.2));
+}
+
+.app-layout .sidebar .nav-link {
+  border-radius: 11px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.app-layout .sidebar .nav-link:hover {
+  background: rgba(255,255,255,0.09);
+  color: #ffffff;
+}
+
+.app-layout .sidebar .nav-link.active {
+  background: linear-gradient(
+    110deg,
+    #16845b,
+    #22956d
+  );
+
+  color: #ffffff;
+
+  box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+}
+
+
+/* =========================================
+   PAGE HEADINGS
+========================================= */
+
+.main-content .page-header h1,
+.main-content .energy-dashboard > h1 {
+  color: var(--se-dark);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+}
+
+.main-content .page-header p,
+.main-content .dashboard-subtitle {
+  color: var(--se-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   CONTENT CARDS
+========================================= */
+
+.main-content .content-card,
+.main-content .dashboard-panel,
+.main-content .stat-card,
+.main-content .dashboard-card,
+.main-content .tip-card,
+.main-content .model-card {
+
+  border: 1px solid var(--se-border);
+  border-radius: 18px;
+  box-shadow: var(--se-shadow);
+
+  min-width: 0;
+
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.main-content .content-card,
+.main-content .dashboard-panel,
+.main-content .stat-card,
+.main-content .dashboard-card,
+.main-content .tip-card {
+  background: var(--se-white);
+}
+
+.main-content .stat-card:hover,
+.main-content .dashboard-card:hover,
+.main-content .tip-card:hover {
+  border-color: #b6dfc9;
+  box-shadow: 0 8px 24px rgba(11,48,40,0.08);
+}
+
+.main-content .content-card h2,
+.main-content .dashboard-panel h2 {
+  color: var(--se-dark);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.main-content .stat-card,
+.main-content .dashboard-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.main-content .stat-card::after,
+.main-content .dashboard-card::after {
+  content: "";
+
+  position: absolute;
+  top: -35px;
+  right: -35px;
+
+  width: 110px;
+  height: 110px;
+
+  background: rgba(22,132,91,0.035);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.main-content .stat-card h2,
+.main-content .dashboard-card h2 {
+  color: var(--se-dark);
+  font-weight: 750;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.main-content .stat-card p,
+.main-content .dashboard-card p {
+  color: var(--se-muted);
+  line-height: 1.6;
+}
+
+
+/* =========================================
+   MODERN ICON CONTAINERS
+========================================= */
+
+.main-content .stat-icon,
+.main-content .dashboard-card > svg {
+  background: linear-gradient(
+    135deg,
+    #ddf8e9,
+    #c9f2dc
+  );
+
+  color: #16845b;
+  border-radius: 13px;
+}
+
+.main-content .stat-card:nth-child(2) .stat-icon,
+.main-content .dashboard-card:nth-child(2) > svg {
+  background: #e0edff;
+  color: #2563eb;
+}
+
+.main-content .stat-card:nth-child(3) .stat-icon,
+.main-content .dashboard-card:nth-child(3) > svg {
+  background: #fff1d6;
+  color: #a16207;
+}
+
+.main-content .stat-card:nth-child(4) .stat-icon,
+.main-content .dashboard-card:nth-child(4) > svg {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.main-content input:not([type="range"])
+:not([type="checkbox"]):not([type="radio"]) {
+  font-family: inherit;
+}
+
+.main-content .form-input,
+.main-content input[type="number"],
+.main-content input[type="date"],
+.main-content select {
+
+  background: #f8faf9;
+  border: 1px solid #dce7e1;
+  border-radius: 11px;
+
+  color: var(--se-text);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.main-content .form-input:focus,
+.main-content input[type="number"]:focus,
+.main-content input[type="date"]:focus,
+.main-content select:focus {
+
+  outline: none;
+
+  border-color: #16845b;
+  background: #ffffff;
+
+  box-shadow: 0 0 0 4px rgba(22,132,91,0.1);
+}
+
+.main-content input::placeholder {
+  color: #94a3b8;
+}
+
+.main-content .form-label {
+  color: #29483d;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   PRIMARY BUTTONS
+========================================= */
+
+.main-content .primary-button,
+.main-content .dashboard-button,
+.main-content .download-button {
+
+  background: linear-gradient(
+    110deg,
+    #126b4d,
+    #16845b
+  );
+
+  color: #ffffff;
+
+  border: none;
+  border-radius: 11px;
+
+  font-weight: 600;
+
+  box-shadow: 0 4px 10px rgba(22,132,91,0.13);
+
+  transition:
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+.main-content .primary-button:hover:not(:disabled),
+.main-content .dashboard-button:hover,
+.main-content .download-button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 16px rgba(22,132,91,0.2);
+  transform: translateY(-1px);
+}
+
+.main-content button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.main-content button:focus-visible,
+.main-content a:focus-visible {
+  outline: 3px solid #34d399;
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.main-content .dashboard-actions a {
+  background: #edf8f1;
+  color: #126b4d;
+
+  border: 1px solid #d2eadd;
+  border-radius: 12px;
+
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.main-content .dashboard-actions a:hover {
+  background: #ddf8e9;
+  box-shadow: 0 4px 12px rgba(22,132,91,0.08);
+}
+
+
+/* =========================================
+   INFORMATION AND STATUS MESSAGES
+========================================= */
+
+.main-content .dashboard-status,
+.main-content .dashboard-monthly-note,
+.main-content .demo-notice,
+.main-content .budget-success {
+
+  background: #e8f7ee;
+  color: #166534;
+
+  border: 1px solid #d2eddd;
+  border-radius: 12px;
+
+  line-height: 1.7;
+}
+
+.main-content .dashboard-reliability,
+.main-content .budget-warning {
+
+  border-radius: 14px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   TABLES
+========================================= */
+
+.main-content .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+}
+
+.main-content .performance-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.main-content .performance-table thead {
+  background: #125544;
+  color: #ffffff;
+}
+
+.main-content .performance-table th {
+  font-weight: 600;
+}
+
+.main-content .performance-table tbody tr:nth-child(even) {
+  background: #f7faf8;
+}
+
+.main-content .performance-table tbody tr:hover {
+  background: #eaf7ef;
+}
+
+.main-content .performance-table td {
+  border-bottom: 1px solid #e5ede8;
+}
+
+
+/* =========================================
+   CHARTS
+========================================= */
+
+.main-content .recharts-responsive-container {
+  min-width: 0;
+}
+
+.main-content .recharts-cartesian-grid line {
+  stroke: #e2eae5;
+}
+
+.main-content .recharts-cartesian-axis-tick-value {
+  fill: #64748b;
+}
+
+.main-content .recharts-default-tooltip {
+  border: 1px solid #dce7e1 !important;
+  border-radius: 12px !important;
+
+  box-shadow: 0 5px 20px rgba(11,48,40,0.08);
+}
+
+
+/* =========================================
+   MOBILE TOP BAR
+========================================= */
+
+@media (max-width: 768px) {
+
+  .app-layout .mobile-header {
+    background: linear-gradient(
+      110deg,
+      #0b3028,
+      #125544
+    );
+
+    box-shadow: 0 4px 16px rgba(11,48,40,0.12);
+  }
+
+  .mobile-header .mobile-menu-button {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+  }
+
+  .app-layout .sidebar {
+    border-radius: 0 20px 20px 0;
+  }
+
+  .main-content .content-card,
+  .main-content .dashboard-panel,
+  .main-content .stat-card,
+  .main-content .dashboard-card,
+  .main-content .tip-card {
+    border-radius: 15px;
+  }
+
+  .main-content .page-header h1,
+  .main-content .energy-dashboard > h1 {
+    font-size: 26px;
+  }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .main-content *,
+  .sidebar .nav-link {
+    transition: none !important;
+  }
+
+}

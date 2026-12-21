@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+dist-ssr/
+
+# Environment variables
+.env
+.env.*
+VITE_API_URL=https://lyrically-salt-headrest.ngrok-free.dev
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+/* Dashboard only: load after existing dashboard styles. */
+.main-content .energy-dashboard {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: #123d32;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.energy-dashboard .overview-header {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;}
+.energy-dashboard .overview-header h1 {font-size:clamp(24px,2.5vw,30px);margin:0 0 5px;letter-spacing:-.6px;}
+.energy-dashboard .overview-header p {margin:0;color:#64748b;font-size:14px;}
+.overview-leaf {display:grid;place-items:center;width:40px;height:40px;background:#dcfce7;color:#16845b;border-radius:12px;flex-shrink:0;}
+.energy-dashboard .energy-hero {display:flex;align-items:center;gap:20px;background:linear-gradient(115deg,#103d30,#12634c);border-radius:18px;padding:22px 24px;margin-bottom:16px;color:white;overflow:hidden;}
+.energy-hero-content {flex:1;min-width:0;}
+.energy-hero .hero-eyebrow {color:#a7f3d0;font-size:11px;font-weight:600;letter-spacing:.6px;}
+.energy-dashboard .energy-hero h2 {font-size:clamp(20px,2.3vw,29px);line-height:1.3;color:white;margin:10px 0;}
+.energy-dashboard .energy-hero p {color:#d1fae5;margin:0 0 12px;font-size:14px;}
+.energy-hero .hero-prediction-button {display:flex;align-items:center;justify-content:center;min-height:42px;padding:10px;background:white;color:#125544;border-radius:9px;text-decoration:none;font-size:13px;font-weight:650;max-width:520px;}
+.energy-hero .hero-prediction-button:hover {background:#dcfce7;}
+.energy-hero-art {width:clamp(90px,15vw,160px);height:auto;flex-shrink:0;}
+.main-content .energy-dashboard .dashboard-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px;}
+.main-content .energy-dashboard .dashboard-card {min-width:0;min-height:0;padding:16px;background:white;border:1px solid #e0e7e3;border-radius:14px;box-shadow:0 2px 8px #123d3205;}
+.energy-dashboard .dashboard-card::after {display:none;}
+.energy-dashboard .dashboard-card > svg {width:36px;height:36px;padding:8px;margin:0;border-radius:9px;background:#dcfce7;color:#16835b;}
+.energy-dashboard .dashboard-card:nth-child(2)>svg {background:#dbeafe;color:#2563eb;}
+.energy-dashboard .dashboard-card:nth-child(3)>svg {background:#fef3c7;color:#a16207;}
+.energy-dashboard .dashboard-card:nth-child(4)>svg {background:#ccfbf1;color:#0f766e;}
+.energy-dashboard .dashboard-card p {font-size:13px;line-height:1.4;margin:10px 0 7px;color:#64748b;}
+.energy-dashboard .dashboard-card h2 {font-size:clamp(18px,2vw,25px);line-height:1.25;margin:0;overflow-wrap:anywhere;}
+.main-content .energy-dashboard .dashboard-panel {min-width:0;padding:20px;border-radius:16px;margin-bottom:16px;background:white;border:1px solid #e0e7e3;}
+.energy-dashboard .dashboard-panel h2 {font-size:19px;color:#123d32;margin:0 0 8px;}
+.energy-dashboard .dashboard-panel p {font-size:13px;margin:0 0 16px;color:#64748b;}
+.energy-dashboard .dashboard-status,.energy-dashboard .dashboard-monthly-note {margin-bottom:16px;}
+.energy-dashboard .dashboard-reliability {margin-bottom:16px;}
+.energy-dashboard .dashboard-reliability > svg {flex-shrink:0;}
+@media(max-width:700px){.main-content .energy-dashboard .dashboard-card {padding:12px;}.energy-dashboard .energy-hero {padding:16px;gap:10px;}.energy-hero-art {width:80px;}.main-content .energy-dashboard .dashboard-panel {padding:14px;}.energy-dashboard .dashboard-card p {font-size:12px;}.energy-dashboard .dashboard-card h2 {font-size:18px;}}
+@media(max-width:350px){.energy-hero-art {display:none;}.main-content .energy-dashboard .dashboard-grid {grid-template-columns:1fr;}}

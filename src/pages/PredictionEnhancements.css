@@ -1,0 +1,363 @@
+/* ========================================
+   Prediction Page Enhancements
+======================================== */
+
+.prediction-page .prediction-period-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  background: #e8f3ed;
+  border-radius: 10px;
+  color: #285c46;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.prediction-page .prediction-period-info svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.prediction-page .prediction-period-info p {
+  margin: 0;
+}
+
+/* Result heading */
+
+.prediction-page .prediction-result-heading {
+  margin: 28px 0 20px;
+}
+
+.prediction-page .prediction-result-heading h2 {
+  color: #123c30;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.prediction-page .prediction-result-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Reliability messages */
+
+.prediction-page .prediction-friendly-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid;
+  margin: 24px 0;
+}
+
+.prediction-page .prediction-friendly-warning svg {
+  flex-shrink: 0;
+}
+
+.prediction-page .prediction-friendly-warning h3 {
+  font-size: 17px;
+  margin: 0 0 10px;
+  color: inherit;
+}
+
+.prediction-page .prediction-friendly-warning p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: inherit;
+}
+
+.prediction-page .prediction-friendly-warning.caution {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.prediction-page .prediction-friendly-warning.high-risk {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.prediction-page .prediction-friendly-warning.normal {
+  background: #ecfdf5;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.prediction-page .prediction-friendly-warning.information {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+.prediction-page .prediction-friendly-warning
+.prediction-extra-note {
+  margin-top: 10px;
+}
+
+/* Daily consumption comparison */
+
+.prediction-page .prediction-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.prediction-page .prediction-comparison-card {
+  background: #f0fdf4;
+  border: 1px solid #ccebd8;
+  padding: 22px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.prediction-page .prediction-comparison-card svg {
+  color: #217e59;
+  margin-bottom: 12px;
+}
+
+.prediction-page .prediction-comparison-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.prediction-page .prediction-comparison-card h2 {
+  color: #123c30;
+  font-size: 25px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Comparison bars */
+
+.prediction-page .prediction-comparison-bars {
+  margin: 25px 0;
+}
+
+.prediction-page .prediction-bar-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+.prediction-page .prediction-bar-label strong {
+  color: #123c30;
+}
+
+.prediction-page .prediction-bar-track {
+  height: 15px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.prediction-page .prediction-bar {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.prediction-page .prediction-bar.actual {
+  background: #86bfa7;
+}
+
+.prediction-page .prediction-bar.forecast {
+  background: #217e59;
+}
+
+/* Percentage change */
+
+.prediction-page .prediction-change-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 18px 0;
+  margin: 20px 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.prediction-page .prediction-change-row strong {
+  font-size: 19px;
+}
+
+.prediction-page .prediction-increase {
+  color: #dc2626;
+}
+
+.prediction-page .prediction-decrease {
+  color: #15803d;
+}
+
+.prediction-page .prediction-usage-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f1f5f3;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  color: #285c46;
+}
+
+.prediction-page .prediction-usage-message svg {
+  flex-shrink: 0;
+}
+
+.prediction-page .prediction-usage-message p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Bill estimation notice */
+
+.prediction-page .prediction-bill-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.prediction-page .prediction-bill-notice svg {
+  flex-shrink: 0;
+}
+
+.prediction-page .prediction-bill-notice h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: inherit;
+}
+
+.prediction-page .prediction-bill-notice p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: inherit;
+  margin: 0 0 10px;
+}
+
+/* Recommendations */
+
+.prediction-page .prediction-recommendations {
+  display: grid;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.prediction-page .prediction-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #dce7e1;
+  background: #f8fbf9;
+  border-radius: 12px;
+}
+
+.prediction-page .prediction-recommendation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  background: #dcfce7;
+  color: #217e59;
+  border-radius: 10px;
+}
+
+.prediction-page .prediction-recommendation h3 {
+  margin: 0 0 8px;
+  color: #123c30;
+  font-size: 16px;
+}
+
+.prediction-page .prediction-recommendation p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+/* Quick action buttons */
+
+.prediction-page .prediction-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.prediction-page .prediction-quick-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background: #217e59;
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.prediction-page .prediction-quick-actions a:hover {
+  background: #176345;
+}
+
+/* Mobile responsive enhancements */
+
+@media (max-width: 650px) {
+
+  .prediction-page .prediction-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prediction-page .prediction-quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .prediction-page .prediction-friendly-warning {
+    padding: 16px;
+  }
+
+  .prediction-page .prediction-recommendation {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .prediction-page .prediction-comparison-card h2 {
+    font-size: 22px;
+  }
+
+  .prediction-page .prediction-change-row {
+    flex-wrap: wrap;
+  }
+
+  .prediction-page .prediction-bar-label {
+    font-size: 12px;
+  }
+
+}

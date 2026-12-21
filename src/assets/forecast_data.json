@@ -1,0 +1,127 @@
+{
+    "average_daily_kwh": 29.45,
+    "forecast": [
+        {
+            "Date": "2010-11-26",
+            "Predicted_Consumption_kWh": 27.17151641845703
+        },
+        {
+            "Date": "2010-11-27",
+            "Predicted_Consumption_kWh": 31.144906997680664
+        },
+        {
+            "Date": "2010-11-28",
+            "Predicted_Consumption_kWh": 28.441097259521484
+        },
+        {
+            "Date": "2010-11-29",
+            "Predicted_Consumption_kWh": 29.48426628112793
+        },
+        {
+            "Date": "2010-11-30",
+            "Predicted_Consumption_kWh": 28.042287826538086
+        },
+        {
+            "Date": "2010-12-01",
+            "Predicted_Consumption_kWh": 28.9151554107666
+        },
+        {
+            "Date": "2010-12-02",
+            "Predicted_Consumption_kWh": 28.30311393737793
+        },
+        {
+            "Date": "2010-12-03",
+            "Predicted_Consumption_kWh": 28.688047409057617
+        },
+        {
+            "Date": "2010-12-04",
+            "Predicted_Consumption_kWh": 31.863243103027344
+        },
+        {
+            "Date": "2010-12-05",
+            "Predicted_Consumption_kWh": 31.606481552124023
+        },
+        {
+            "Date": "2010-12-06",
+            "Predicted_Consumption_kWh": 28.105148315429688
+        },
+        {
+            "Date": "2010-12-07",
+            "Predicted_Consumption_kWh": 28.65839385986328
+        },
+        {
+            "Date": "2010-12-08",
+            "Predicted_Consumption_kWh": 28.817493438720703
+        },
+        {
+            "Date": "2010-12-09",
+            "Predicted_Consumption_kWh": 28.65839385986328
+        },
+        {
+            "Date": "2010-12-10",
+            "Predicted_Consumption_kWh": 28.84714698791504
+        },
+        {
+            "Date": "2010-12-11",
+            "Predicted_Consumption_kWh": 31.863243103027344
+        },
+        {
+            "Date": "2010-12-12",
+            "Predicted_Consumption_kWh": 31.863243103027344
+        },
+        {
+            "Date": "2010-12-13",
+            "Predicted_Consumption_kWh": 27.848386764526367
+        },
+        {
+            "Date": "2010-12-14",
+            "Predicted_Consumption_kWh": 28.817493438720703
+        },
+        {
+            "Date": "2010-12-15",
+            "Predicted_Consumption_kWh": 28.817493438720703
+        },
+        {
+            "Date": "2010-12-16",
+            "Predicted_Consumption_kWh": 28.817493438720703
+        },
+        {
+            "Date": "2010-12-17",
+            "Predicted_Consumption_kWh": 28.84714698791504
+        },
+        {
+            "Date": "2010-12-18",
+            "Predicted_Consumption_kWh": 31.863243103027344
+        },
+        {
+            "Date": "2010-12-19",
+            "Predicted_Consumption_kWh": 31.863243103027344
+        },
+        {
+            "Date": "2010-12-20",
+            "Predicted_Consumption_kWh": 27.848386764526367
+        },
+        {
+            "Date": "2010-12-21",
+            "Predicted_Consumption_kWh": 28.817493438720703
+        },
+        {
+            "Date": "2010-12-22",
+            "Predicted_Consumption_kWh": 28.817493438720703
+        },
+        {
+            "Date": "2010-12-23",
+            "Predicted_Consumption_kWh": 28.817493438720703
+        },
+        {
+            "Date": "2010-12-24",
+            "Predicted_Consumption_kWh": 29.430849075317383
+        },
+        {
+            "Date": "2010-12-25",
+            "Predicted_Consumption_kWh": 32.446964263916016
+        }
+    ],
+    "forecast_days": 30,
+    "total_consumption_kwh": 883.53
+}
