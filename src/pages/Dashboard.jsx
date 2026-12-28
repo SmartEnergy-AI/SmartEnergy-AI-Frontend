@@ -63,9 +63,7 @@ const money = (value) =>
 function readDashboardData() {
   const latest = storage.getLatestPrediction();
 
-  const getter =
-    storage.getLatestMonthlyPrediction ||
-    storage.getLatest30DayPrediction;
+  const getter = storage.getLatestMonthlyPrediction;
 
   const monthly =
     forecastOf(latest).length === 30
