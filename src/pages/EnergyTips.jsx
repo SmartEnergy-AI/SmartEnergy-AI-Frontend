@@ -123,20 +123,28 @@ function EnergyTips() {
   // Extract bill response
 
   function extractBill(response) {
-
-    const bill =
-      response.bill_details ||
-      response.bill ||
-      response;
-
-    if (
-      bill.estimated_bill == null ||
-      !Number.isFinite(Number(bill.estimated_bill))
-    ) {
-      throw new Error("Invalid bill response.");
+    const candidates = [response, response?.bill_details, response?.bill,
+      response?.data, response?.result, response?.data?.bill_details,
+      response?.data?.bill, response?.result?.bill_details, response?.result?.bill];
+    const keys = ["estimated_bill", "total_bill", "totalBill", "estimatedBill", "total_amount", "totalAmount", "bill_amount", "billAmount", "total_cost", "totalCost", "total"];
+    for (const bill of candidates) {
+      if (!bill || typeof bill !== "object") continue;
+      for (const key of keys) {
+        const value = bill[key];
+        if ((typeof value === "number" || (typeof value === "string" && value.trim() !== "")) && Number.isFinite(Number(value)) && Number(value) >= 0) {
+          return { estimated_bill: Number(value), tariff_effective_date: bill.tariff_effective_date ?? response?.tariff_effective_date ?? response?.bill_details?.tariff_effective_date ?? response?.bill?.tariff_effective_date };
+        }
+      }
     }
+    console.warn("Unrecognized bill response fields:", response);
+    throw new Error("Invalid bill response.");
+  }
 
-    return bill;
+  function isBelowMinimum(result) {
+    return result?.minimumBill != null && result?.monthlyBudget != null &&
+      Number.isFinite(Number(result.minimumBill)) &&
+      Number.isFinite(Number(result.monthlyBudget)) &&
+      Number(result.monthlyBudget) < Number(result.minimumBill);
   }
 
   // Calculate potential electricity cost savings
@@ -359,7 +367,7 @@ function EnergyTips() {
         title: "Reduce Monthly Electricity Expenses",
 
         description:
-          budgetResult.affordable
+          !isBelowMinimum(budgetResult)
             ? `Your estimated bill exceeds your budget by Rs. ${money(Math.abs(budgetResult.difference))}. Aim to reduce monthly consumption by ${Number(budgetResult.reduction).toFixed(2)} kWh.`
             : "Your budget is below the configured minimum electricity bill. Consider increasing your budget.",
 
@@ -978,7 +986,7 @@ function EnergyTips() {
 
                 </div>
 
-                {!budgetResult.affordable ? (
+                {isBelowMinimum(budgetResult) ? (
 
                   <div className="tips-notice">
 
@@ -1006,7 +1014,8 @@ function EnergyTips() {
                       budget by Rs.{" "}
                       {money(
                         Math.abs(budgetResult.difference)
-                      )}.
+                      )}. Aim to reduce monthly consumption by{" "}
+                      {Number(budgetResult.reduction).toFixed(2)} kWh.
 
                     </p>
 
