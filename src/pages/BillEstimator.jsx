@@ -92,10 +92,14 @@ function BillEstimator() {
         response.bill ||
         response;
 
+      const totalBill = bill.total_bill ?? bill.estimated_bill;
+      const energyCharge = bill.energy_charge;
+      const fixedCharge = bill.fixed_charge;
+
       if (
-        bill.estimated_bill == null ||
-        bill.energy_charge == null ||
-        bill.fixed_charge == null
+        [totalBill, energyCharge, fixedCharge].some(
+          (value) => value == null || !Number.isFinite(Number(value))
+        )
       ) {
         throw new Error(
           "Invalid bill response from the server."
@@ -104,7 +108,16 @@ function BillEstimator() {
 
       setResult({
         ...bill,
-        units: bill.units ?? consumption,
+        units: bill.consumption ?? bill.units ?? consumption,
+        estimated_bill: Number(totalBill),
+        energy_charge: Number(energyCharge),
+        fixed_charge: Number(fixedCharge),
+        breakdown: Array.isArray(bill.breakdown)
+          ? bill.breakdown.map((item) => ({
+              ...item,
+              unit_rate: item.rate ?? item.unit_rate,
+            }))
+          : [],
       });
 
     } catch (error) {

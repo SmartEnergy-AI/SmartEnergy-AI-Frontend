@@ -106,6 +106,17 @@ function EnergyBudget() {
       ? "Not available"
       : `${Number(value).toFixed(2)} kWh`;
 
+  // A budget can exceed the minimum bill but still be below the forecast bill.
+  const belowMinimumBill = result != null &&
+    result.minimumBill != null &&
+    Number(result.monthlyBudget) < Number(result.minimumBill);
+
+  const hasUsageTarget = result != null &&
+    !belowMinimumBill &&
+    [result.targetUsage, result.reduction, result.dailyLimit].every(
+      (value) => value != null && Number.isFinite(Number(value)) && Number(value) >= 0
+    );
+
   return (
 
     <div className="budget-page premium-budget">
@@ -413,7 +424,7 @@ function EnergyBudget() {
 
           </div>
 
-          {result.affordable && Number(result.predictedUsage) > 0 && result.targetUsage != null && (
+          {hasUsageTarget && Number(result.predictedUsage) > 0 && (
             <div className="content-card budget-target-panel">
               <h2>Your Energy Saving Target</h2>
               <div className="budget-progress-label"><span>Current monthly usage</span><strong>{units(result.predictedUsage)}</strong></div>
@@ -430,7 +441,7 @@ function EnergyBudget() {
 
             <h3>Energy Saving Recommendations</h3>
 
-            {!result.affordable ? (
+            {belowMinimumBill ? (
 
               <p>
                 Your budget is lower than the minimum
@@ -439,6 +450,10 @@ function EnergyBudget() {
                 Please increase your monthly budget.
               </p>
 
+            ) : !hasUsageTarget ? (
+              <p>
+                A usage target is not available. Please try analyzing your budget again.
+              </p>
             ) : (
 
               <>
@@ -459,7 +474,7 @@ function EnergyBudget() {
 
                 <p>
 
-                  {result.reduction > 0
+                  {Number(result.difference) < 0
                     ? "Reduce unnecessary electricity usage to stay within your monthly budget."
                     : "Your estimated consumption is within your monthly budget."}
 

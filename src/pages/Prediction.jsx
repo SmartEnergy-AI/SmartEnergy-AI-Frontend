@@ -100,63 +100,20 @@ function Prediction() {
   }
 
   function getReliabilityInfo(reliability) {
-    const status = String(
-      reliability?.status || ""
-    ).toLowerCase();
+    const status = String(reliability?.status || "").trim().toLowerCase();
+    const message = reliability?.message;
 
-    if (
-      status.includes("outside") ||
-      status.includes("out of") ||
-      status.includes("out-of") ||
-      status.includes("out_of") ||
-      status.includes("high uncertainty")
-    ) {
-      return {
-        type: "high-risk",
-        title: "Higher Prediction Uncertainty",
-        message:
-          "Your electricity usage may be outside the range evaluated by our forecasting model. Use this prediction only as a general estimate.",
-        icon: AlertTriangle,
-      };
+    // Preserve the backend explanation for each reliability level.
+    if (status === "low" || /outside|out.of|high uncertainty|low confidence/.test(status)) {
+      return { type: "high-risk", title: "Higher Prediction Uncertainty", message: message || "Use this forecast with extra caution.", icon: AlertTriangle };
     }
-
-    if (
-      status.includes("limited") ||
-      status.includes("low confidence") ||
-      status.includes("caution")
-    ) {
-      return {
-        type: "caution",
-        title: "Use This Prediction with Caution",
-        message:
-          "Our model has been tested on fewer households with electricity usage similar to yours. Your actual electricity consumption and bill may differ considerably from this estimate.",
-        icon: AlertTriangle,
-      };
+    if (status === "caution" || status.includes("limited")) {
+      return { type: "caution", title: "Use This Prediction with Caution", message: message || "Actual usage may differ from this estimate.", icon: AlertTriangle };
     }
-
-    if (
-      status === "within validated range" ||
-      status === "within validation range" ||
-      status === "within evaluated range" ||
-      status === "adequate validation"
-    ) {
-      return {
-        type: "normal",
-        title: "Prediction Available",
-        message:
-          "Your electricity usage is within the model's evaluated consumption range. However, actual electricity usage may still differ.",
-        icon: CheckCircle,
-      };
+    if (status === "normal" || ["within validated range", "within validation range", "within evaluated range", "adequate validation"].includes(status)) {
+      return { type: "normal", title: "Prediction Reliability Information", message: message || "Use this forecast as a planning estimate.", icon: CheckCircle };
     }
-
-    return {
-      type: "information",
-      title: "Prediction Reliability Information",
-      message:
-        reliability?.message ||
-        "Prediction reliability has not been confirmed for this result. Use the forecast as an estimate rather than a guaranteed outcome.",
-      icon: Info,
-    };
+    return { type: "information", title: "Prediction Reliability Information", message: message || "Prediction reliability has not been confirmed. Use this forecast as an estimate.", icon: Info };
   }
 
   async function handlePrediction(event) {

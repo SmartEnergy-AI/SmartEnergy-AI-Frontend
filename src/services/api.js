@@ -1,3 +1,4 @@
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 async function request(endpoint, method = "GET", data = null) {
@@ -22,7 +23,7 @@ async function request(endpoint, method = "GET", data = null) {
 
   if (!response.ok) {
     throw new Error(
-      result.message || "API request failed."
+      result.message || result.error || "API request failed."
     );
   }
 
@@ -50,7 +51,7 @@ export function generatePrediction(
 // Calculate electricity bill
 export function calculateBill(units) {
   return request("/api/bill", "POST", {
-    units: Number(units),
+    consumption: Number(units),
   });
 }
 

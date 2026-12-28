@@ -86,57 +86,20 @@ function readDashboardData() {
 
 function getReliabilityMessage(reliability) {
   if (!reliability) return null;
+  const status = String(reliability.status || "").trim().toLowerCase();
+  const message = reliability.message;
 
-  const status = String(
-    reliability.status || ""
-  ).toLowerCase();
-
-  if (
-    status.includes("outside") ||
-    status.includes("out of") ||
-    status.includes("extrapolation")
-  ) {
-    return {
-      title: "Prediction May Be Less Accurate",
-      message:
-        "Your recent electricity usage is outside the range used to test this system. Use this prediction as a general guide rather than an exact estimate.",
-      warning: true,
-    };
+  // Match the current CatBoost backend reliability statuses.
+  if (status === "normal") {
+    return { title: "Prediction Reliability Information", message: message || "Use this forecast as a planning estimate.", warning: false };
   }
-
-  if (
-    status.includes("limited") ||
-    status.includes("low")
-  ) {
-    return {
-      title: "Use This Prediction with Caution",
-      message:
-        "The system has been tested with fewer households or usage patterns similar to yours. Your actual electricity usage may differ from this prediction.",
-      warning: true,
-    };
+  if (status === "low" || /outside|out.of|extrapolation|unreliable|low confidence/.test(status)) {
+    return { title: "Higher Prediction Uncertainty", message: message || "Use this prediction with extra caution.", warning: true };
   }
-
-  if (
-    status.includes("reliable") &&
-    !status.includes("unreliable") &&
-    !status.includes("not reliable") &&
-    !status.includes("less reliable")
-  ) {
-    return {
-      title: "Prediction Available",
-      message:
-        "Use this prediction to help plan your electricity consumption. Remember that actual usage and costs may still differ.",
-      warning: false,
-    };
+  if (status === "caution" || status.includes("limited")) {
+    return { title: "Use This Prediction with Caution", message: message || "Actual electricity usage may differ from this estimate.", warning: true };
   }
-
-  return {
-    title: "Important Prediction Information",
-    message:
-      reliability.message ||
-      "Use this forecast as an estimate when planning your electricity usage.",
-    warning: true,
-  };
+  return { title: "Important Prediction Information", message: message || "Use this forecast as an estimate.", warning: true };
 }
 
 // Reusable prediction information component

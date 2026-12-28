@@ -28,7 +28,7 @@ function ModelPerformance() {
       purpose:
         "Useful for daily electricity usage planning.",
       reliability:
-        "Lowest forecasting error in our model tests.",
+        "Useful for near-term planning; actual usage may still vary.",
       icon: Calendar
     },
     {
@@ -38,7 +38,7 @@ function ModelPerformance() {
       purpose:
         "Useful for weekly energy management.",
       reliability:
-        "Actual usage may change during the week.",
+        "The seven-day forecast had the lowest overall daily RMSE in our latest multi-day tests.",
       icon: CalendarDays
     },
     {
@@ -73,9 +73,9 @@ function ModelPerformance() {
       icon: Users
     },
     {
-      title: "Low Electricity Consumption",
+      title: "Very High or Unusual Electricity Consumption",
       description:
-        "The system has been tested on fewer low-consumption examples. Predictions for these households may be less reliable.",
+        "Very high or unusual electricity usage can lead to larger prediction errors. Use these forecasts with extra caution.",
       icon: Zap
     }
   ];
@@ -122,7 +122,7 @@ function ModelPerformance() {
           <p>
             SmartEnergy AI analyzes your previous
             seven days of electricity consumption
-            to estimate future electricity usage
+            using a household-relative CatBoost model to estimate future electricity usage
             and monthly electricity costs.
           </p>
 
@@ -235,10 +235,7 @@ function ModelPerformance() {
           <Info size={22} />
 
           <p>
-            Short-term predictions generally had
-            lower errors in our tests. Actual
-            prediction reliability depends on
-            your electricity consumption patterns.
+            Daily and weekly forecasts had lower overall daily errors than monthly forecasts in our latest tests. Reliability also depends on your electricity consumption patterns.
           </p>
 
         </div>

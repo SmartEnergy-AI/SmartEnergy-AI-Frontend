@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./ConsumptionHistory.css";
 
 import {
@@ -10,7 +10,9 @@ import {
   Trash2,
   Database,
   User,
-  History
+  History,
+  CheckCircle2,
+  X
 } from "lucide-react";
 
 import {
@@ -37,9 +39,7 @@ function ConsumptionHistory() {
 
   const [period, setPeriod] = useState(30);
 
-  const [source, setSource] = useState(
-    "historical"
-  );
+  const [source, setSource] = useState("historical");
 
   const [predictionPeriod, setPredictionPeriod] =
     useState("all");
@@ -49,6 +49,29 @@ function ConsumptionHistory() {
 
   const [predictionHistory, setPredictionHistory] =
     useState(getPredictionHistory);
+
+  // Success notification
+
+  const [notification, setNotification] = useState(null);
+
+  function showSuccess(title, message) {
+    setNotification({
+      title,
+      message,
+      id: Date.now()
+    });
+  }
+
+  useEffect(() => {
+    if (!notification) return;
+
+    const timer = setTimeout(() => {
+      setNotification(null);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+
+  }, [notification]);
 
   // Select consumption data source
 
@@ -152,6 +175,10 @@ function ConsumptionHistory() {
 
     URL.revokeObjectURL(url);
 
+    showSuccess(
+      "Download Started",
+      "Your CSV file is ready to download."
+    );
   }
 
   // Download consumption records
@@ -169,7 +196,6 @@ function ConsumptionHistory() {
       headers + rows,
       `${source}_consumption_${period}_days.csv`
     );
-
   }
 
   // Download prediction records
@@ -207,7 +233,6 @@ function ConsumptionHistory() {
       headers + rows,
       "prediction_history.csv"
     );
-
   }
 
   // Delete individual prediction
@@ -222,10 +247,16 @@ function ConsumptionHistory() {
 
     deletePredictionRecord(id);
 
-    setPredictionHistory(
-      getPredictionHistory()
-    );
+    const updatedHistory = getPredictionHistory();
 
+    setPredictionHistory(updatedHistory);
+
+    if (!updatedHistory.some((item) => item.id === id)) {
+      showSuccess(
+        "Successfully Deleted",
+        "Prediction record deleted successfully."
+      );
+    }
   }
 
   // Clear prediction history
@@ -240,8 +271,16 @@ function ConsumptionHistory() {
 
     clearPredictionHistory();
 
-    setPredictionHistory([]);
+    const updatedHistory = getPredictionHistory();
 
+    setPredictionHistory(updatedHistory);
+
+    if (updatedHistory.length === 0) {
+      showSuccess(
+        "History Cleared",
+        "Prediction history cleared successfully."
+      );
+    }
   }
 
   // Clear personal consumption
@@ -256,36 +295,120 @@ function ConsumptionHistory() {
 
     clearPersonalConsumption();
 
-    setPersonalData([]);
+    const updatedData = getPersonalConsumption();
 
+    setPersonalData(updatedData);
+
+    if (updatedData.length === 0) {
+      showSuccess(
+        "Records Cleared",
+        "Personal consumption records cleared successfully."
+      );
+    }
   }
 
   return (
 
     <div className="history-page premium-history">
 
+      {/* Success popup notification */}
+
+      {notification && (
+
+        <div
+          key={notification.id}
+          className="history-success-toast"
+          role="status"
+          aria-live="polite"
+        >
+
+          <div className="history-toast-body">
+
+            <div className="history-toast-icon">
+              <CheckCircle2 size={25} />
+            </div>
+
+            <div className="history-toast-content">
+
+              <h4>{notification.title}</h4>
+
+              <p>{notification.message}</p>
+
+            </div>
+
+            <button
+              type="button"
+              className="history-toast-close"
+              onClick={() => setNotification(null)}
+              aria-label="Close notification"
+            >
+
+              <X size={18} />
+
+            </button>
+
+          </div>
+
+          <div className="history-toast-progress" />
+
+        </div>
+
+      )}
+
+      {/* Page heading */}
+
       <div className="smart-page-heading">
+
         <div className="smart-page-heading-text">
+
           <h1>Consumption History</h1>
 
-        <p>
-          Monitor your electricity consumption
-          and previous prediction records.
-        </p>
+          <p>
+            Monitor your electricity consumption
+            and previous prediction records.
+          </p>
+
         </div>
-        <div className="page-leaf-icon" aria-hidden="true">
+
+        <div
+          className="page-leaf-icon"
+          aria-hidden="true"
+        >
+
           <History size={22} />
+
         </div>
+
       </div>
 
+      {/* Hero section */}
+
       <section className="history-hero">
+
         <div>
+
           <span>SMART ENERGY TRACKING</span>
+
           <h2>Understand your energy habits.</h2>
+
           <p>Track. Compare. Improve.</p>
-          <p>Review your electricity usage and previous forecasts.</p>
+
+          <p>
+            Review your electricity usage
+            and previous forecasts.
+          </p>
+
         </div>
-        <div className="history-hero-icon" aria-hidden="true"><History size={64} /></div>
+
+        <div
+          className="history-hero-icon"
+          aria-hidden="true"
+        >
+
+          <History size={64} />
+
+        </div>
+
       </section>
 
       {/* Data source selection */}
@@ -356,6 +479,8 @@ function ConsumptionHistory() {
 
           </div>
 
+          {/* Consumption period filter */}
+
           <div className="content-card history-filter">
 
             <h3>Consumption Period</h3>
@@ -403,6 +528,8 @@ function ConsumptionHistory() {
           ) : (
 
             <>
+
+              {/* Consumption statistics */}
 
               <div className="stats-grid">
 
@@ -456,6 +583,8 @@ function ConsumptionHistory() {
 
               </div>
 
+              {/* Consumption chart */}
+
               <div className="content-card">
 
                 <h2>
@@ -478,11 +607,31 @@ function ConsumptionHistory() {
                 >
 
                   <AreaChart data={filteredData}>
+
                     <defs>
-                      <linearGradient id="historyUsageGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#34d399" stopOpacity={0.45} />
-                        <stop offset="100%" stopColor="#34d399" stopOpacity={0.05} />
+
+                      <linearGradient
+                        id="historyUsageGradient"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+
+                        <stop
+                          offset="0%"
+                          stopColor="#34d399"
+                          stopOpacity={0.45}
+                        />
+
+                        <stop
+                          offset="100%"
+                          stopColor="#34d399"
+                          stopOpacity={0.05}
+                        />
+
                       </linearGradient>
+
                     </defs>
 
                     <CartesianGrid
@@ -524,6 +673,8 @@ function ConsumptionHistory() {
                 </ResponsiveContainer>
 
               </div>
+
+              {/* Consumption records table */}
 
               <div className="content-card">
 
@@ -592,8 +743,10 @@ function ConsumptionHistory() {
                             <td>{item.date}</td>
 
                             <td>
+
                               {item.consumption.toFixed(2)}
                               {" "}kWh
+
                             </td>
 
                           </tr>
@@ -629,6 +782,8 @@ function ConsumptionHistory() {
 
           </div>
 
+          {/* Prediction period filter */}
+
           <div className="content-card history-filter">
 
             <h3>Prediction Period</h3>
@@ -660,6 +815,8 @@ function ConsumptionHistory() {
             </select>
 
           </div>
+
+          {/* Prediction statistics */}
 
           <div className="stats-grid">
 
@@ -695,6 +852,8 @@ function ConsumptionHistory() {
             </div>
 
           </div>
+
+          {/* Prediction records table */}
 
           <div className="content-card">
 
@@ -796,7 +955,10 @@ function ConsumptionHistory() {
 
                             <span className="history-period-tag">
 
-                              {item.prediction_days} Days
+                              {item.prediction_days}
+                              {item.prediction_days === 1
+                                ? " Day"
+                                : " Days"}
 
                             </span>
 
